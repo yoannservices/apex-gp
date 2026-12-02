@@ -180,7 +180,7 @@
       const gravelTex = A.canvasTex(128, 128, (c, w, h) => { c.fillStyle = '#b9a98a'; c.fillRect(0, 0, w, h); A.speckle(c, w, h, 1400, ['#9d8f74', '#cdbd9e', '#a89878', '#c4b494'], 2); });
       const wallTex = A.canvasTex(512, 64, (c, w, h) => {
         c.fillStyle = '#c9c9cc'; c.fillRect(0, 0, w, h);
-        const ads = [['#d8101a', 'APEX'], ['#1747d6', 'VELO'], ['#f2d21b', 'NITRO'], ['#0c8f4a', 'GRIP'], ['#222', 'TURBO'], ['#ff7a00', 'BOLT']];
+        const ads = [['#d8101a', 'CORDE'], ['#1747d6', 'VELO'], ['#f2d21b', 'NITRO'], ['#0c8f4a', 'GRIP'], ['#222', 'TURBO'], ['#ff7a00', 'BOLT']];
         ads.forEach((a, k) => { c.fillStyle = a[0]; c.fillRect(k * 85 + 3, 10, 79, 44); c.fillStyle = a[0] === '#f2d21b' ? '#111' : '#fff'; c.font = 'bold 22px sans-serif'; c.fillText(a[1], k * 85 + 10, 40); });
         c.fillStyle = '#d8101a'; c.fillRect(0, 0, w, 6); c.fillStyle = '#fff'; c.fillRect(0, 58, w, 6);
       });

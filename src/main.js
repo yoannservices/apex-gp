@@ -3,6 +3,7 @@
   const A = (globalThis.AGP = globalThis.AGP || {});
   const T = THREE;
   const app = document.getElementById('app');
+  const pauseBtn = document.getElementById('pause-btn'); // bouton pause du jeu (visible en course seulement)
 
   // erreurs visibles à l'écran (utile en file:// où la console est cachée)
   const errBox = document.createElement('div'); errBox.className = 'errbox'; document.body.appendChild(errBox);
@@ -40,7 +41,7 @@
     if (S.scene) disposeScene(S.scene);
     if (globalThis.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) { /* rien */ }
     S.race = S.scene = S.ghost = S.radio = S.weather = null; S.paused = false;
-    hud.show(false); rig.hideMirrors(); hud.radioClear();
+    hud.show(false); rig.hideMirrors(); hud.radioClear(); pauseBtn.hidden = true;
   }
 
   const App = (A.App = {
@@ -56,7 +57,7 @@
       S.kind = kind; S.opts = opts;
       const quali = kind === 'race' && set.qualif && !opts.skipQuali;
       const tr = new A.Track(def), scene = (S.scene = new T.Scene());
-      renderer.shadowMap.enabled = !!set.shadows && !S.lowQ;
+      renderer.shadowMap.enabled = (window.GameSettings ? !!GameSettings.Q.shadows : !!set.shadows) && !S.lowQ; // Ombres : réglage commun (quality.js)
       const cfg = A.Modes.config(quali ? 'quali' : kind === 'champ' ? 'race' : kind, set, tr, opts);
       cfg.scene = scene;
       const race = (S.race = new A.Race(cfg));
@@ -69,7 +70,7 @@
       S.ghost = kind === 'tt' ? new A.Ghost(scene, tr, set) : null;
       S.radio = new A.Radio(race, audio, set, { say: (t, q) => hud.radioSay(t, q), clear: () => hud.radioClear() });
       rig.setMode('chase'); rig.tvLook.set(race.player.x, 0, race.player.z);
-      hud.attach(race, set); hud.show(true);
+      hud.attach(race, set); hud.show(true); pauseBtn.hidden = false;
       race.on((type, d) => this.onEvent(type, d, race, tr));
       race.cam = camera.position;
     },
@@ -93,6 +94,7 @@
 
     showResults(race) {
       const M = A.Menus, kind = S.kind, p = race.player, me = race.results.find(r => r.car === p);
+      pauseBtn.hidden = true; hud.show(false);
       if (S.quali) {
         const g = A.Modes.gridFromQuali(race);
         return M.summary('Qualifications', race.tr.name, [`Ton meilleur tour : ${p.best ? A.fmt(p.best) : 'aucun tour valide'}`, `Place sur la grille : P${g + 1} / 20`],
@@ -108,8 +110,8 @@
       M.results(race, kind, info);
     },
 
-    pause() { if (!S.race || S.paused || S.race.resultsDone) return; S.paused = true; A.Menus.pause(); },
-    resume() { S.paused = false; A.Menus.hide(); },
+    pause() { if (!S.race || S.paused || S.race.resultsDone) return; S.paused = true; pauseBtn.hidden = true; hud.show(false); A.Menus.pause(); },
+    resume() { S.paused = false; pauseBtn.hidden = false; hud.show(true); A.Menus.hide(); },
     restart() { this.start(S.kind, S.opts); },
     quit() { endSession(); A.Menus.main(); },
   });
@@ -174,6 +176,7 @@
 
   // démarrage direct pour les tests : index.html#race,pluie,nuit,ville,tt…
   A.Menus.init(app, App);
+  pauseBtn.addEventListener('click', () => App.pause());
   const tok = location.hash.slice(1).split(',').filter(Boolean);
   if (tok.length) {
     const W2 = { rain: 'rain', pluie: 'rain', cloud: 'cloud', dynamic: 'dynamic' };

@@ -1,4 +1,6 @@
-# Apex GP
+# Point de Corde
+
+(ancien nom : Apex GP, renommé le 2026-12-02)
 
 Simulation de Formule 1 dans le navigateur : course complète contre 19 pilotes IA, avec arrêts aux stands, pneus, dégâts, météo changeante et championnat. Three.js (r149, `vendor/three.min.js`) uniquement : pas de node_modules, pas d'asset externe (modèles, textures et sons sont générés par le code). Équipes, pilotes et circuits fictifs.
 
@@ -19,7 +21,9 @@ Z gaz · S frein · Q / D tourner (flèches aussi) · Espace DRS · E / Maj mont
 
 ## Lancer
 
-Double-cliquer `index.html` (Chrome ou Edge). Aucun serveur nécessaire.
+Lancer : depuis `web/`, `npx --yes http-server . -p 5180 -c-1 -o`, puis http://localhost:5180/loisirs/apex-gp/ (configuration `site` de `web/.claude/launch.json`).
+
+Le double-clic sur `index.html` (Chrome ou Edge) marche aussi.
 
 Raccourci de test : `index.html#race,pluie,night,ville,rolling` (modes `race|tt|practice|champ`, météo `rain|pluie|cloud|dynamic`, `night`, circuit par id, `rolling` pour un départ lancé).
 
@@ -49,6 +53,7 @@ Moto GP (`loisirs/moto-gp/`) reprend cette structure avec une moto.
 Résumé de ce que fait le code, tenu à jour à chaque modification : le lire suffit pour vérifier une information sans relire tout le jeu.
 
 - **Code** : scripts classiques sous `globalThis.AGP`, chargés par `three-compat.js` (liste `data-scripts` dans `index.html`).
+- **DA « poste d'ingénieur » (passe 2, 2026-12-02)** : graphite, blanc cassé, ambre en accent (moins de 5 % de l'écran), Barlow Condensed (titres, interface) et IBM Plex Mono (chiffres), texte 14 px minimum. Accueil et pause : tracé du circuit au trait fin avec secteurs S1/S2/S3 (`trackSvg` dans `src/menus.js`, données `A.expandOps`), une courbe de télémétrie d'exemple, les quatre modes avec Jouer (accueil) ou les quatre actions (pause), sans défilement. Réglages, championnat, configuration et Records = pages à pied fixe. HUD : blocs alignés au trait fin, seul le bandeau de drapeau est biseauté. Bouton pause `#pause-btn` en bas à droite. Réglages qualité : `Q` de `assets/quality.js` (Niveau, Ombres, Distance, Petits détails, 60/30 images/s, Guidage « Tracé au sol / Rien » car `data-guide="1"`). Flèche de guidage « haut » non câblée (`main.js` n'appelle pas `GameSettings.arrow`).
 - **Monoplace** : modèle procédural (`src/carModel.js`, `build`) affiché puis remplacé par `assets/models/f1-lp830.glb` (SDC Performance, CC-BY) dès son chargement. Le modèle est mis à 6 m de long, avant sur +Z, puis découpé une seule fois triangle par triangle (`carve` de `assets/glb.js`, règle `f1Pick`) :
   - roues avant = nœud `Car.001` (|x| > 0,62), roues arrière = `Car.002` ;
   - aileron avant : z > 2,4 et y < 0,45 ; aileron arrière : z < −2,8 et y > 0,35.
