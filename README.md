@@ -21,7 +21,7 @@ Z gaz · S frein · Q / D tourner (flèches aussi) · Espace DRS · E / Maj mont
 
 ## Lancer
 
-Lancer : depuis `web/`, `npx --yes http-server . -p 5180 -c-1 -o`, puis http://localhost:5180/loisirs/apex-gp/ (configuration `site` de `web/.claude/launch.json`).
+Lancer : depuis `web/`, `npx --yes http-server . -p 5180 -c-1 -o`, puis http://localhost:5180/loisirs/point-de-corde/ (configuration `site` de `web/.claude/launch.json`).
 
 Le double-clic sur `index.html` (Chrome ou Edge) marche aussi.
 
@@ -42,7 +42,7 @@ Un fichier par système dans `src/`, tous attachés à `globalThis.AGP`. L'ordre
 
 ## À savoir
 
-Moto GP (`loisirs/moto-gp/`) reprend cette structure avec une moto.
+Moto GP (`loisirs/genou-a-terre/`) reprend cette structure avec une moto.
 
 ## Évitement des contacts (IA)
 

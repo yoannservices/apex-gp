@@ -1,7 +1,7 @@
 // Classe les contacts voiture-voiture par cause. Usage : node contacts.js [circuit] [tours] [niveau] [apex|moto]
 const path = require('path');
 const game = process.argv[5] || 'apex', G = game === 'moto' ? 'MGP' : 'AGP';
-const root = path.join(__dirname, '..', '..', game === 'moto' ? 'moto-gp' : 'apex-gp');
+const root = path.join(__dirname, '..', '..', game === 'moto' ? 'genou-a-terre' : 'point-de-corde');
 globalThis.THREE = require(path.join(__dirname, '..', 'vendor', 'three.min.js'));
 ['util.js', 'config.js', 'tires.js', 'carPhysics.js', 'damage.js', 'car.js', 'tracks.js', 'track.js', 'racingLine.js', 'driver.js', 'collision.js', 'debris.js', 'rules.js', 'pitStop.js', 'adaptive.js', 'race.js'].forEach(f => require(path.join(root, 'src', f)));
 const A = globalThis[G];
